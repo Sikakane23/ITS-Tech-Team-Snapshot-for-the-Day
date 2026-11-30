@@ -184,11 +184,13 @@ function initialData(){const weeks={}; const first=freshWeek();
     Alex:   ['offsite','offsite','onsite','pto','offsite'],
     Tony:   ['offsite','offsite','onsite','pto','pto']
   };
-  // November 30–December 4, 2026: Carter OOO and Alex WFH on Monday.
+  // November 30–December 4, 2026: Carter OOO and Alex WFH Monday; Scott and Tony coverage.
   weeks['2026-11-30']={
     ...freshWeek(),
     Carter: ['pto','onsite','onsite','onsite','onsite'],
-    Alex:   ['offsite','onsite','onsite','onsite','onsite']
+    Alex:   ['offsite','onsite','onsite','onsite','onsite'],
+    Scott:  ['offsite','offsite','onsite','onsite','onsite'],
+    Tony:   ['onsite','onsite','offsite','offsite','offsite']
   };
   return {weeks,tickets:{...DEFAULT_TICKETS}};
 }
