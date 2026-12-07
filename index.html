@@ -193,11 +193,13 @@ function initialData(){const weeks={}; const first=freshWeek();
     Scott:  ['offsite','offsite','onsite','onsite','onsite'],
     Tony:   ['onsite','onsite','offsite','offsite','offsite']
   };
-  // December 7–11, 2026: Tony and Alex WFH Monday; remaining assignments default onsite.
+  // December 7–11, 2026: Monday Tony and Alex WFH; updated Wednesday–Friday team coverage.
   weeks['2026-12-07']={
     ...freshWeek(),
-    Tony: ['offsite','onsite','onsite','onsite','onsite'],
-    Alex: ['offsite','onsite','onsite','onsite','onsite']
+    Tony:   ['offsite','onsite','onsite','offsite','pto'],
+    Alex:   ['offsite','onsite','onsite','onsite','onsite'],
+    Scott:  ['onsite','onsite','offsite','offsite','pto'],
+    Narith: ['onsite','onsite','offsite','onsite','pto']
   };
   return {weeks,tickets:{...DEFAULT_TICKETS}};
 }
