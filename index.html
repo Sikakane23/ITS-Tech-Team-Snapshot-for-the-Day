@@ -216,6 +216,15 @@ function initialData(){const weeks={}; const first=freshWeek();
     Scott:  ['onsite','onsite','offsite','offsite','offsite'],
     Narith: ['onsite','onsite','offsite','onsite','pto']
   };
+  // December 14–18, 2026: Carter OOO all week; WFH and OOO coverage.
+  // The Helpdesk Primary rotation uses OOO to select an acting primary as needed.
+  weeks['2026-12-14']={
+    ...freshWeek(),
+    Carter: ['pto','pto','pto','pto','pto'],
+    Narith: ['offsite','onsite','offsite','onsite','onsite'],
+    Scott:  ['offsite','offsite','onsite','onsite','onsite'],
+    Tony:   ['onsite','onsite','offsite','offsite','pto']
+  };
   return {weeks,tickets:{...DEFAULT_TICKETS}};
 }
 // Read-only published snapshot: no browser edits or local overrides.
