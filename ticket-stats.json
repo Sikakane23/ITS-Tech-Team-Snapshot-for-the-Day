@@ -1,12 +1,12 @@
 {
-  "total": 330,
+  "total": 320,
   "priorities": {
-    "Urgent": 2,
-    "High": 27,
+    "Urgent": 3,
+    "High": 25,
     "Medium": 17,
-    "Low": 284
+    "Low": 275
   },
-  "unassigned": 29,
-  "updated_at": "2026-12-17T19:25:22Z",
+  "unassigned": 21,
+  "updated_at": "2026-12-17T23:02:07Z",
   "source": "Freshservice Open Tickets by Tech Team (API approximation)"
 }
