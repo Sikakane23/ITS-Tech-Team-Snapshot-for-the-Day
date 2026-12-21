@@ -225,6 +225,16 @@ function initialData(){const weeks={}; const first=freshWeek();
     Scott:  ['offsite','offsite','onsite','onsite','onsite'],
     Tony:   ['onsite','offsite','offsite','offsite','pto']
   };
+  // December 21–25, 2026: Christmas-week coverage; all teammates OOO Thu–Fri.
+  weeks['2026-12-21']={
+    ...freshWeek(),
+    Jake:   ['onsite','onsite','onsite','pto','pto'],
+    Carter: ['onsite','onsite','onsite','pto','pto'],
+    Alex:   ['onsite','onsite','onsite','pto','pto'],
+    Narith: ['offsite','offsite','offsite','pto','pto'],
+    Scott:  ['onsite','onsite','onsite','pto','pto'],
+    Tony:   ['onsite','onsite','onsite','pto','pto']
+  };
   return {weeks,tickets:{...DEFAULT_TICKETS}};
 }
 // Read-only published snapshot: no browser edits or local overrides.
@@ -236,7 +246,7 @@ function schedule(){if(!state.weeks[currentWeek])state.weeks[currentWeek]=freshW
 // Add confirmed organizational closures here when available; don't assume holidays are staffed.
 const HELPDESK_ROTATION=['Jake','Carter','Alex'];
 const HELPDESK_START='2026-12-14';
-const HELPDESK_CLOSED_DATES=new Set([]);
+const HELPDESK_CLOSED_DATES=new Set(['2026-12-24','2026-12-25']);
 function helpdeskIndex(date){
  const key=dateKey(date);
  if(key<HELPDESK_START||date.getDay()===0||date.getDay()===6||HELPDESK_CLOSED_DATES.has(key))return -1;
@@ -268,7 +278,7 @@ function helpdeskDisplay(date){
  const dateLabel=date.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
  el('helpdeskKicker').textContent=active?"TODAY'S HELPDESK PRIMARY":"HELPDESK PRIMARY · SELECTED DAY";
  el('helpdeskName').textContent=day.name|| (dateKey(date)<HELPDESK_START?'Rotation starts Dec 14':helpdeskIndex(date)<0?'No scheduled rotation':'No available primary');
- el('helpdeskDetail').textContent=day.acting?`Acting for ${day.scheduled} · ${dateLabel} · Calls, triage & unassigned queue`:`${dateLabel} · Calls, triage & unassigned queue`;
+ el('helpdeskDetail').textContent=HELPDESK_CLOSED_DATES.has(dateKey(date))?`${dateLabel} · Holiday closure · All staff OOO`:day.acting?`Acting for ${day.scheduled} · ${dateLabel} · Calls, triage & unassigned queue`:`${dateLabel} · Calls, triage & unassigned queue`;
  const next=nextHelpdeskDate(date);
  if(next){const upcoming=helpdeskForDate(next);el('helpdeskNext').innerHTML=`NEXT PRIMARY<br><strong>${upcoming.name||'Unassigned'} · ${next.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</strong>`}
  else el('helpdeskNext').textContent='Jake → Carter → Alex';
