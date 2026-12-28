@@ -235,6 +235,13 @@ function initialData(){const weeks={}; const first=freshWeek();
     Scott:  ['onsite','onsite','pto','pto','pto'],
     Tony:   ['onsite','onsite','offsite','pto','pto']
   };
+  // December 28, 2026–January 1, 2027: updated weekly team coverage.
+  weeks['2026-12-28']={
+    ...freshWeek(),
+    Narith: ['offsite','onsite','offsite','onsite','pto'],
+    Scott:  ['offsite','offsite','onsite','onsite','onsite'],
+    Tony:   ['pto','pto','pto','pto','pto']
+  };
   return {weeks,tickets:{...DEFAULT_TICKETS}};
 }
 // Read-only published snapshot: no browser edits or local overrides.
