@@ -236,13 +236,16 @@ function initialData(){const weeks={}; const first=freshWeek();
     Tony:   ['onsite','onsite','offsite','pto','pto']
   };
   // December 28, 2026–January 1, 2027: updated weekly team coverage.
+  // Friday January 1, 2027: New Year's Day closure; entire team OOO.
   weeks['2026-12-28']={
     ...freshWeek(),
-    Carter: ['onsite','onsite','pto','onsite','onsite'],
+    Jake:   ['onsite','onsite','onsite','onsite','pto'],
+    Carter: ['onsite','onsite','pto','onsite','pto'],
+    Alex:   ['onsite','onsite','onsite','onsite','pto'],
     Narith: ['offsite','onsite','offsite','onsite','pto'],
-    Scott:  ['offsite','offsite','onsite','onsite','onsite'],
+    Scott:  ['offsite','offsite','onsite','onsite','pto'],
     Tony:   ['pto','pto','pto','pto','pto'],
-    Kyle:   ['', 'onsite', 'onsite', '', ''] // Interim technician: confirmed onsite Dec 29–30 only.
+    Kyle:   ['', 'onsite', 'onsite', 'onsite', 'pto'] // Interim technician: onsite Dec 29–31; OOO Jan 1.
   };
   return {weeks,tickets:{...DEFAULT_TICKETS}};
 }
@@ -258,7 +261,7 @@ const HELPDESK_ROTATION=['Jake','Carter','Alex'];
 const HELPDESK_ROTATION_WITH_KYLE=['Jake','Carter','Alex','Kyle'];
 const HELPDESK_START='2026-12-14';
 const KYLE_START='2026-12-29', KYLE_END='2027-01-22';
-const HELPDESK_CLOSED_DATES=new Set(['2026-12-24','2026-12-25']);
+const HELPDESK_CLOSED_DATES=new Set(['2026-12-24','2026-12-25','2027-01-01']);
 function helpdeskWorkdaysBefore(date,startDate){
  const start=new Date(Number(startDate.slice(0,4)),Number(startDate.slice(5,7))-1,Number(startDate.slice(8,10)));
  let n=0;
